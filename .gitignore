@@ -1,0 +1,44 @@
+# --- Environnement et données du module (non redistribués) ---
+/docker-compose.yml
+/hadoop/
+/labo/
+/scripts/
+/donnees/
+/exemples_FabriConnect/
+/LISEZMOI.txt
+/Fiche_Projet_Final_BigDataInfrastructures_Master.pdf
+
+# --- Secrets ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*
+
+# --- Fichiers produits par Spark ---
+checkpoint*/
+spark-warehouse/
+metastore_db/
+derby.log
+*.crc
+
+# --- Python / Jupyter ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- Éditeurs et système ---
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
+~$*
+
+# --- Logs et vidéos ---
+*.log
+*.mp4
