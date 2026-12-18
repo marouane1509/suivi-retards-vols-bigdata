@@ -1,9 +1,7 @@
-# --- Environnement et données du module (non redistribués) ---
-/docker-compose.yml
-/hadoop/
-/labo/
-/scripts/
-/donnees/
+# --- Copie locale récupérée depuis HDFS (recréée par la brique 1) ---
+/donnees/vols_historique_copie_hdfs.csv
+
+# --- Documents du module ---
 /exemples_FabriConnect/
 /LISEZMOI.txt
 /Fiche_Projet_Final_BigDataInfrastructures_Master.pdf

@@ -51,14 +51,31 @@ Un vol est compté comme retardé à partir de 15 minutes. La liaison la plus fr
 
 ## Lancer le pipeline
 
-**Prérequis :** Docker Desktop et PowerShell.
+**Prérequis :** Git, PowerShell et Docker Desktop, avec au moins 6 Go de mémoire.
 
-L'environnement Docker, le jeu de données et le producteur de messages ont été fournis dans le cadre du module. Ils ne sont pas redistribués ici. Pour exécuter le code, il faut quatre conteneurs nommés `hadoop`, `kafka`, `mongo` et `labo` (Python, PySpark 3.5.3, connecteur Kafka, pymongo). Dans `labo`, le dossier `mon_projet/` est monté sur `/travail`, et le dossier des données sur `/donnees`.
+| Dossier | Contenu |
+|---|---|
+| `docker-compose.yml`, `hadoop/`, `labo/` | Les quatre conteneurs : `hadoop`, `kafka`, `mongo` et `labo` (Python, PySpark 3.5.3) |
+| `scripts/` | Le producteur de messages et la vérification de l'environnement |
+| `donnees/` | L'historique des vols |
+| `mon_projet/` | Notre code, visible dans `labo` sous `/travail` |
 
-1. Démarrer les services :
+L'environnement Docker, les scripts et les données viennent de l'enseignante du module et sont publiés avec son accord.
+
+1. Récupérer le projet et démarrer les services. Le premier démarrage télécharge plusieurs Go.
    ```powershell
-   docker compose up -d
+   git clone https://github.com/marouane1509/suivi-retards-vols-bigdata.git
    ```
+   ```powershell
+   cd suivi-retards-vols-bigdata
+   ```
+   ```powershell
+   docker compose up -d --build
+   ```
+   ```powershell
+   docker exec labo python /scripts/verifier_environnement.py
+   ```
+   La vérification doit se terminer par « Tout est pret. ».
 2. Brique 1 : lancer une par une les commandes de `mon_projet/brique1_stockage/commandes_hdfs.ps1`.
 3. Brique 2 :
    ```powershell
