@@ -1,5 +1,7 @@
 # Brique 3 — Ingestion Kafka
 
+Réalisée par Kenza.
+
 Le sujet B publie les départs simulés dans le topic `vols_live`.
 
 ## Créer le topic et vérifier ses trois partitions
@@ -25,3 +27,5 @@ docker compose exec -T labo python /scripts/producteur.py --sujet B --debit 10 -
 
 Lors du test, le topic avait trois partitions. Le producteur a envoyé 98 messages
 et le consommateur a affiché cinq messages JSON, conformément à la limite demandée.
+
+Captures : [légendes](../../docs/preuves/kenza/Legendes.md).

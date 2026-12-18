@@ -8,18 +8,20 @@ Le pipeline suit les départs de huit aéroports français (CDG, ORY, LYS, NCE, 
 
 ## Architecture
 
-![Schéma d'architecture du pipeline](docs/schema_architecture.png)
+![Architecture du pipeline : HDFS, Spark batch, Kafka, Spark Structured Streaming, MongoDB](images/architecture_pipeline.jpg)
 
-| Brique | Rôle | Outil | Code |
+| Brique | Rôle | Outil | Réalisée par |
 |---|---|---|---|
-| 1. Stockage | Déposer l'historique dans HDFS, le vérifier, en récupérer une copie locale | HDFS | [commandes_hdfs.ps1](mon_projet/brique1_stockage/commandes_hdfs.ps1) |
-| 2. Batch | Calculer les retards par aéroport, par compagnie et les liaisons les plus fréquentes | Spark | [batch_vols.py](mon_projet/brique2_batch/batch_vols.py) |
-| 3. Ingestion | Recevoir le flux des départs dans un topic à 3 partitions | Kafka | [README](mon_projet/brique3_ingestion/README.md) |
-| 4. Streaming | Compter les vols et calculer le retard moyen par aéroport et par minute | Spark Structured Streaming | [streaming_vols.py](mon_projet/brique4_streaming/streaming_vols.py) |
-| 5. Résultats | Stocker et interroger les résultats | MongoDB | [ecrire_stats_vols.py](mon_projet/brique5_mongodb/ecrire_stats_vols.py), [requetes_mongo.py](mon_projet/brique5_mongodb/requetes_mongo.py) |
-| 6. Bonus | Prédire si un vol sera retardé (régression logistique) | Spark MLlib | [modele_retards.py](mon_projet/brique6_ml_bonus/modele_retards.py) |
+| [1. Stockage](mon_projet/brique1_stockage) | Déposer l'historique dans HDFS, le vérifier, en récupérer une copie locale | HDFS | Ahmed |
+| [2. Batch](mon_projet/brique2_batch) | Calculer les retards par aéroport, par compagnie et les liaisons les plus fréquentes | Spark | Ahmed |
+| [3. Ingestion](mon_projet/brique3_ingestion) | Recevoir le flux des départs dans un topic à 3 partitions | Kafka | Kenza |
+| [4. Streaming](mon_projet/brique4_streaming) | Compter les vols et calculer le retard moyen par aéroport et par minute | Spark Structured Streaming | Kenza |
+| [5. Résultats](mon_projet/brique5_mongodb) | Stocker et interroger les résultats | MongoDB | Yahia |
+| [6. Bonus](mon_projet/brique6_ml_bonus) | Prédire si un vol sera retardé | Spark MLlib | Yahia |
 
-Spark lit la copie locale du fichier récupérée depuis HDFS (`hdfs dfs -get`), une étape qui n'apparaît pas sur le schéma.
+Chaque dossier contient le code et une fiche qui l'explique. Yahia a aussi rédigé l'architecture détaillée et le volet cloud.
+
+À la brique 2, Spark lit la copie locale du fichier récupérée depuis HDFS (`hdfs dfs -get`).
 
 ## Quelques résultats
 
@@ -68,7 +70,7 @@ L'environnement Docker, le jeu de données et le producteur de messages ont ét�
    ```
 5. Brique 4 : lancer le streaming avant le producteur, dans une fenêtre séparée. Il tourne jusqu'à Ctrl+C.
    ```powershell
-   docker exec labo python /travail/brique4_streaming/streaming_vols.py
+   docker exec -it labo python /travail/brique4_streaming/streaming_vols.py
    ```
 6. Publier le flux pendant quelques minutes, dans une autre fenêtre :
    ```powershell
@@ -96,7 +98,7 @@ L'environnement Docker, le jeu de données et le producteur de messages ont ét�
 
 - [Architecture détaillée](docs/architecture.md)
 - [Équivalents dans le cloud](docs/volet_cloud.md) : les coûts indiqués sont des ordres de grandeur, pas un relevé de tarifs
-- Captures d'écran : [briques 1 et 2](docs/preuves/ahmed/Legendes.md), [briques 3 à 5](docs/preuves/kenza/Legendes.md), [exécution de la brique 5](docs/preuves/yahia/execution_mongo_live.png)
+- Captures d'écran : [Ahmed](docs/preuves/ahmed/Legendes.md) (briques 1 et 2), [Kenza](docs/preuves/kenza/Legendes.md) (briques 3 à 5), [Yahia](docs/preuves/yahia/Legendes.md) (brique 5)
 
 ## Limites
 
